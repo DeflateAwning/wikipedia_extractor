@@ -26,6 +26,8 @@ Options:
               files: Generates one file per article
               single-file-with-index: Generates a single files containing all article texts and a CSV file.
                                       Every value in the CSV file represents the offset to an article. [possible values: files, single-file-with-index]
+  -s, --stop-on-error
+          Stop at the first article that fails to be written (e.g. file name too long). By default, such articles are skipped with a warning, and a summary of the failures, grouped by type, is printed at the end
   -h, --help
           Print help
   -V, --version
