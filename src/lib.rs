@@ -15,15 +15,21 @@ impl WikipediaIterator {
     /// Accepts both plain `.xml` files and bzip2-compressed `.xml.bz2` files.
     pub fn new(path: &str) -> Result<WikipediaIterator> {
         let file = File::open(path)?;
-        let reader: Box<dyn Read> = if path.ends_with(".bz2") {
-            Box::new(MultiBzDecoder::new(file))
+        Ok(Self::from_reader(file, path.ends_with(".bz2")))
+    }
+
+    /// Create a new iterator from any reader over a Wikipedia XML dump.
+    /// Set `bz2` to `true` if the reader yields bzip2-compressed data.
+    pub fn from_reader<R: Read + 'static>(reader: R, bz2: bool) -> WikipediaIterator {
+        let reader: Box<dyn Read> = if bz2 {
+            Box::new(MultiBzDecoder::new(reader))
         } else {
-            Box::new(file)
+            Box::new(reader)
         };
         let parser = EventReader::new(BufReader::new(reader));
         let iter = parser.into_iter();
 
-        Ok(WikipediaIterator { iter })
+        WikipediaIterator { iter }
     }
 }
 
