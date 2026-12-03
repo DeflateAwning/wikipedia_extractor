@@ -2,12 +2,12 @@
 A tool and library crate for parsing Wikipedia XML dumps.
 
 ## Building
-```
+```sh
 cargo build --release
 ```
 
 ## Usage Bin
-```
+```text
 Extract articles from a Wikipedia dump
 
 Usage: wiki_extractor [OPTIONS] --path <PATH> --output-path <OUTPUT_PATH> --output-format <OUTPUT_FORMAT>
@@ -34,20 +34,23 @@ Options:
 
 ### Example
 Generate `out.txt` and `out.csv` for the first 1000 articles
-```
+```sh
 cargo run --release -- -p ./wiki.xml -n 1000 -o ./out --output-format=single-file-with-index
 ```
 
 Generate one file per article in `out/` for the first 1000 articles
-```
+```sh
 cargo run --release -- -p ./wiki.xml -n 1000 -o ./out --output-format=files
 ```
 
 ## Usage Lib
-```rust
+```rust,no_run
 use wiki_extractor::WikipediaIterator;
+# fn main() -> Result<(), Box<dyn std::error::Error>> {
 let article_iter = WikipediaIterator::new("./wiki.xml")?;
 for article in article_iter {
   println!("title: {}\n content: {}", article.title, article.content);
 }
+# Ok(())
+# }
 ```
