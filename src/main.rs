@@ -108,13 +108,12 @@ fn generate_files(args: Args) -> Result<()> {
         );
         bar
     };
-    let is_bz2 = args.path.ends_with(".bz2");
     let article_iter = if args.number_of_articles != -1 {
-        WikipediaIterator::from_reader(file, is_bz2)
+        WikipediaIterator::from_reader(file)?
     } else {
         // Advance the bar by the bytes read from the input file (compressed bytes for .bz2),
         // matching the bar's total of file_length.
-        WikipediaIterator::from_reader(bar.wrap_read(file), is_bz2)
+        WikipediaIterator::from_reader(bar.wrap_read(file))?
     };
     for article in article_iter.take(if args.number_of_articles > 0 {
         args.number_of_articles as usize
@@ -216,13 +215,12 @@ fn generate_single_file_with_index(args: Args) -> Result<()> {
     };
     let mut current_text_offset = 0;
     let mut offsets: Vec<usize> = Vec::new();
-    let is_bz2 = args.path.ends_with(".bz2");
     let article_iter = if args.number_of_articles != -1 {
-        WikipediaIterator::from_reader(file, is_bz2)
+        WikipediaIterator::from_reader(file)?
     } else {
         // Advance the bar by the bytes read from the input file (compressed bytes for .bz2),
         // matching the bar's total of file_length.
-        WikipediaIterator::from_reader(bar.wrap_read(file), is_bz2)
+        WikipediaIterator::from_reader(bar.wrap_read(file))?
     };
     for article in article_iter.take(if args.number_of_articles > 0 {
         args.number_of_articles as usize
